@@ -18,48 +18,35 @@ class TransactionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
-                    ->searchable()
-                    ->weight(FontWeight::Bold),
-                TextColumn::make('listing.title')
-                    ->searchable(),
-                TextColumn::make('start_date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('end_date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('total_days')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('total_price')
-                    ->money('USD')
-                    ->sortable()
-                    ->weight(FontWeight::Bold),
-                TextColumn::make('status')
-                    ->badge()
-                    ->color(fn(string $state): string => match($state) {
+                TextColumn::make('user.name')->searchable()->weight(FontWeight::Bold),
+                TextColumn::make('listing.title')->searchable(),
+                TextColumn::make('start_date')->date()->sortable(),
+                TextColumn::make('end_date')->date()->sortable(),
+                TextColumn::make('total_days')->numeric()->sortable(),
+                TextColumn::make('total_price')->money('USD')->sortable()->weight(FontWeight::Bold),
+                TextColumn::make('status')->badge()->color(
+                    fn(string $state): string => match ($state) {
                         'waiting' => 'gray',
                         'approved' => 'info',
-                        'canceled'=> 'danger',
-                    })
+                        'canceled' => 'danger',
+                    },
+                ),
             ])
             ->filters([
-                SelectFilter::make('status')
-                    ->options([
-                        'waiting' => 'Waiting',
-                        'approved'=> 'Approved',
-                        'canceled'=> 'Canceled',
-                    ])
+                SelectFilter::make('status')->options([
+                    'waiting' => 'Waiting',
+                    'approved' => 'Approved',
+                    'canceled' => 'Canceled',
+                ]),
             ])
             ->recordActions([
                 Action::make('approve')
                     ->button()
                     ->color('success')
                     ->requiresConfirmation()
-                    ->action(function(Transaction $transaction) {
+                    ->action(function (Transaction $transaction) {
                         Transaction::find($transaction->id)->update([
-                            'status' => 'approved'
+                            'status' => 'approved',
                         ]);
                         Notification::make()
                             ->success()
@@ -67,12 +54,8 @@ class TransactionsTable
                             ->icon('heroicon-o-check-circle')
                             ->send();
                     })
-                    ->hidden(fn(Transaction $transaction) => $transaction->status !== 'waiting')
+                    ->hidden(fn(Transaction $transaction) => $transaction->status !== 'waiting'),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

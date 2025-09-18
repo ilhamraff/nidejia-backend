@@ -21,18 +21,10 @@ class ListingsTable
     {
         return $table
             ->columns([
-                TextColumn::make('title')
-                    ->weight(FontWeight::Bold)
-                    ->searchable(),
-                TextColumn::make('sqft')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('wifi_speed')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('max_person')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('title')->weight(FontWeight::Bold)->searchable(),
+                TextColumn::make('sqft')->numeric()->sortable(),
+                TextColumn::make('wifi_speed')->numeric()->sortable(),
+                TextColumn::make('max_person')->numeric()->sortable(),
                 TextColumn::make('price_per_day')
                     ->weight(FontWeight::Bold)
                     ->money('USD')
@@ -46,9 +38,7 @@ class ListingsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                TrashedFilter::make(),
-            ])
+            ->filters([TrashedFilter::make()])
             ->recordActions([
                 DeleteAction::make(),
                 EditAction::make(),

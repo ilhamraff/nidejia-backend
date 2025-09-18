@@ -29,7 +29,7 @@ class Listing extends Model
     ];
 
     protected $casts = [
-        'attachments'=> 'array',
+        'attachments' => 'array',
     ];
 
     public function getRouteKeyName()

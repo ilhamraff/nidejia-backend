@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -21,7 +20,7 @@ return new class extends Migration
             $table->integer('total_days')->unsigned()->default(0);
             $table->integer('fee')->unsigned()->default(0);
             $table->integer('total_price')->unsigned()->default(0);
-            $table->enum('status', ['waiting','approved','canceled'])->default('waiting');
+            $table->enum('status', ['waiting', 'approved', 'canceled'])->default('waiting');
             $table->timestamps();
         });
     }

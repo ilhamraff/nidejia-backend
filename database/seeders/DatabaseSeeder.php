@@ -16,13 +16,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
         User::factory()->create([
             'name' => 'Admin Nidejia',
             'email' => 'admin@nidejia.test',
-            'role' => 'admin'
+            'role' => 'admin',
         ]);
-        
+
         $users = User::factory(10)->create();
         $listings = Listing::factory(10)->create();
 
@@ -32,8 +31,9 @@ class DatabaseSeeder extends Seeder
                     fn(Sequence $sequence) => [
                         'user_id' => $users->random(),
                         'listing_id' => $listings->random(),
-                    ]
-                )
-            )->create();
+                    ],
+                ),
+            )
+            ->create();
     }
 }
