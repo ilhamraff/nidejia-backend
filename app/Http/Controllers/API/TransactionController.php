@@ -12,6 +12,19 @@ use Illuminate\Support\Facades\Auth;
 
 class TransactionController extends Controller
 {
+    public function index()
+    {
+        $transaction = Transaction::with('listing')
+            ->whereUserId(Auth::user()->id)
+            ->paginate();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Get all my transaction',
+            'data' => $transaction,
+        ]);
+    }
+
     private function _fullyBookedChecker(Store $request)
     {
         $listing = Listing::find($request->listing_id);
@@ -70,6 +83,27 @@ class TransactionController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Transaction created successfully',
+            'data' => $transaction,
+        ]);
+    }
+
+    public function show(Transaction $transaction): JsonResponse
+    {
+        if ($transaction->user_id !== Auth::id()) {
+            return response()->json(
+                [
+                    'success' => false,
+                    'message' => 'Unauthorized',
+                ],
+                JsonResponse::HTTP_UNAUTHORIZED,
+            );
+        }
+
+        $transaction->Listing;
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Get detail transaction',
             'data' => $transaction,
         ]);
     }

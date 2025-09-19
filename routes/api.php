@@ -19,7 +19,7 @@ Route::post('transaction/is-available', [TransactionController::class, 'isAvaila
     'auth:sanctum',
 ]);
 Route::resource('transaction', TransactionController::class)
-    ->only('store')
+    ->only('store', 'index', 'show')
     ->middleware(['auth:sanctum']);
 
 require __DIR__ . '/auth.php';
