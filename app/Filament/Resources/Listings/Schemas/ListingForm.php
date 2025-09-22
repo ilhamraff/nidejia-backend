@@ -30,12 +30,14 @@ class ListingForm
             Checkbox::make('mini_cafe_available')->default(0),
             Checkbox::make('cinema_available')->default(0),
             FileUpload::make('attachments')
+                ->disk('public')
                 ->directory('listings')
                 ->image()
                 ->openable()
                 ->multiple()
                 ->reorderable()
-                ->appendFiles(),
+                ->appendFiles()
+                ->visibility('public'),
         ]);
     }
 }
